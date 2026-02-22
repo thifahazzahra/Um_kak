@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>???</title>
+<style>
+body {
+  font-family: monospace;
+  background: #000;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+#frame {
+  padding: 50px;
+  border: 1px solid #f00000;
+  border-radius: 20px;
+  box-shadow: 0 0 30px #f00000;
+  background: #07070c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+#ball {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at top, #555, #222);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  animation: float 2.5s ease-in-out infinite;
+  color: #f00000;
+  z-index: 1;
+}
+
+/* overlay merah fullscreen */
+#redOverlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(255,0,0,0.7);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 2;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div id="frame">
+  <div id="ball">×v0</div>
+  <div id="redOverlay"></div>
+</div>
+
+<script>
+const ball = document.getElementById("ball");
+const overlay = document.getElementById("redOverlay");
+
+// function efek glitch
+function triggerGlitch() {
+  // overlay merah muncul
+  overlay.style.opacity = 1;
+  // bola jadi hitam
+  const originalBg = ball.style.background;
+  ball.style.background = "#000";
+
+  // hilang kembali setelah 300ms
+  setTimeout(() => {
+    overlay.style.opacity = 0;
+    ball.style.background = originalBg || "radial-gradient(circle at top, #555, #222)";
+  }, 300);
+}
+
+// detect klik atau touch (HP/PC/iPad)
+document.body.addEventListener("click", triggerGlitch);
+document.body.addEventListener("touchstart", triggerGlitch);
+</script>
+
+</body>
+</html>
